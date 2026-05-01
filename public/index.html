@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CertVault — Certificate Verification System</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ── SIDEBAR ──────────────────────────── -->
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-icon">
+      <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.5"/><path d="M10 16l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <span class="brand-name">CertVault</span>
+  </div>
+  <nav class="nav-links">
+    <a class="nav-item active" data-page="dashboard">
+      <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/></svg>
+      Dashboard
+    </a>
+    <a class="nav-item" data-page="issue">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      Issue Certificate
+    </a>
+    <a class="nav-item" data-page="verify">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/></svg>
+      Verify
+    </a>
+    <a class="nav-item" data-page="records">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 10h16M4 14h10M4 18h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Records
+    </a>
+    <a class="nav-item" data-page="revoke">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M15 9l-6 6M9 9l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      Revoke
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="footer-stat"><span class="stat-num" id="sb-total">—</span><span class="stat-label">Total</span></div>
+    <div class="footer-stat"><span class="stat-num green" id="sb-active">—</span><span class="stat-label">Active</span></div>
+    <div class="footer-stat"><span class="stat-num red" id="sb-revoked">—</span><span class="stat-label">Revoked</span></div>
+  </div>
+</aside>
+
+<!-- ── MAIN ──────────────────────────────── -->
+<main class="main">
+
+  <!-- DASHBOARD -->
+  <section class="page" id="page-dashboard">
+    <div class="page-hdr">
+      <div><h1 class="page-title">Dashboard</h1><p class="page-sub">Live overview of your certificate registry</p></div>
+      <div class="hdr-pill"><span class="dot green"></span>Backend connected</div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card blue"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><div><div class="sv" id="s-total">—</div><div class="sn">Total Issued</div></div></div>
+      <div class="stat-card green"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/></svg></div><div><div class="sv" id="s-active">—</div><div class="sn">Active</div></div></div>
+      <div class="stat-card red"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M15 9l-6 6M9 9l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><div><div class="sv" id="s-revoked">—</div><div class="sn">Revoked</div></div></div>
+      <div class="stat-card orange"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v4l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><div><div class="sv" id="s-expired">—</div><div class="sn">Expired</div></div></div>
+    </div>
+    <div class="dash-grid">
+      <div class="panel">
+        <div class="panel-hdr"><h2>Recent Certificates</h2><button class="btn-link" onclick="goPage('records')">View All →</button></div>
+        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Cert ID</th><th>Recipient</th><th>Course</th><th>Date</th><th>Status</th></tr></thead><tbody id="dash-tbody"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody></table></div>
+      </div>
+      <div class="panel">
+        <div class="panel-hdr"><h2>Activity Log</h2><button class="btn-link" onclick="refreshActivity()">↻ Refresh</button></div>
+        <ul class="act-list" id="act-list"><li class="act-empty">Loading…</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ISSUE -->
+  <section class="page hidden" id="page-issue">
+    <div class="page-hdr"><div><h1 class="page-title">Issue Certificate</h1><p class="page-sub">Create and register a new certificate in the backend</p></div></div>
+    <div class="two-col">
+      <div class="panel p28">
+        <div class="form-grid">
+          <div class="fg full"><label>Recipient Full Name <span class="req">*</span></label><input id="f-name" type="text" placeholder="Jane Smith" oninput="livePreview()"/></div>
+          <div class="fg"><label>Email Address <span class="req">*</span></label><input id="f-email" type="email" placeholder="jane@example.com"/></div>
+          <div class="fg"><label>Organization <span class="req">*</span></label><input id="f-org" type="text" placeholder="Acme University" oninput="livePreview()"/></div>
+          <div class="fg full"><label>Course / Program <span class="req">*</span></label><input id="f-course" type="text" placeholder="Advanced Web Development" oninput="livePreview()"/></div>
+          <div class="fg"><label>Certificate Type</label>
+            <select id="f-type">
+              <option>Completion</option><option>Achievement</option><option>Excellence</option>
+              <option>Participation</option><option>Training</option><option>Professional</option>
+            </select>
+          </div>
+          <div class="fg"><label>Grade / Score</label><input id="f-grade" type="text" placeholder="A+ or 95%" oninput="livePreview()"/></div>
+          <div class="fg"><label>Issue Date <span class="req">*</span></label><input id="f-issue" type="date" oninput="livePreview()"/></div>
+          <div class="fg"><label>Expiry Date <span class="opt">(optional)</span></label><input id="f-expiry" type="date"/></div>
+          <div class="fg full"><label>Notes</label><textarea id="f-notes" rows="3" placeholder="Additional remarks…"></textarea></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-sec" onclick="clearIssueForm()">Clear</button>
+          <button class="btn-pri" id="issue-btn" onclick="issueCert()">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Issue Certificate
+          </button>
+        </div>
+      </div>
+      <div class="panel p28">
+        <div class="preview-lbl">Certificate Preview</div>
+        <div class="cert-doc">
+          <div class="cert-wm">PREVIEW</div>
+          <div class="cert-top">
+            <div class="cert-ico-wrap"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.5"/><path d="M10 16l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="cert-org" id="pv-org">Your Organization</div><div class="cert-sub">Certificate of Achievement</div></div>
+          </div>
+          <div class="cert-rule"></div>
+          <div class="cert-body">
+            <div class="cert-presented">This certifies that</div>
+            <div class="cert-name" id="pv-name">Recipient Name</div>
+            <div class="cert-completed">has successfully completed</div>
+            <div class="cert-course" id="pv-course">Course / Program</div>
+            <div class="cert-metas">
+              <div class="cert-meta"><span class="cm-lbl">Grade</span><span class="cm-val" id="pv-grade">—</span></div>
+              <div class="cert-meta"><span class="cm-lbl">Date</span><span class="cm-val" id="pv-date">—</span></div>
+              <div class="cert-meta"><span class="cm-lbl">Cert ID</span><span class="cm-val" id="pv-id">Pending</span></div>
+            </div>
+          </div>
+          <div class="cert-rule"></div>
+          <div class="cert-foot">
+            <div class="cert-sig"><div class="sig-line"></div><div class="sig-name">Authorized Signatory</div></div>
+            <svg class="cert-seal" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="28" stroke="#c9a84c" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="30" cy="30" r="22" stroke="#c9a84c" stroke-width="1"/><path d="M22 30l5 5 11-11" stroke="#c9a84c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div id="issue-result" style="display:none"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VERIFY -->
+  <section class="page hidden" id="page-verify">
+    <div class="page-hdr"><div><h1 class="page-title">Verify Certificate</h1><p class="page-sub">Authenticate any certificate via the backend registry</p></div></div>
+    <div class="verify-wrap">
+      <div class="panel p28 verify-input">
+        <div class="vtabs">
+          <button class="vtab active" data-vt="id">By ID</button>
+          <button class="vtab" data-vt="email">By Email</button>
+          <button class="vtab" data-vt="name">By Name</button>
+        </div>
+        <div class="vtc active" id="vt-id"><div class="fg mt16"><label>Certificate ID</label><input id="v-id" type="text" placeholder="CERT-2024-ABCD1234"/></div></div>
+        <div class="vtc hidden" id="vt-email"><div class="fg mt16"><label>Recipient Email</label><input id="v-email" type="email" placeholder="jane@example.com"/></div></div>
+        <div class="vtc hidden" id="vt-name"><div class="fg mt16"><label>Recipient Name</label><input id="v-name" type="text" placeholder="Jane Smith"/></div></div>
+        <button class="btn-pri full mt16" id="verify-btn" onclick="verifyCert()">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.35-4.35M17 11A6 6 0 111 11a6 6 0 0116 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Verify Now
+        </button>
+        <div class="api-note">
+          <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1"/><path d="M8 7v4M8 5h.01" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          Queries the backend database in real-time
+        </div>
+      </div>
+      <div class="panel verify-result-panel" id="verify-panel">
+        <div class="verify-ph">
+          <svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="38" stroke="var(--border)" stroke-width="1.5"/><path d="M28 40l8 8 16-16" stroke="var(--border)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p>Enter details and click Verify</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECORDS -->
+  <section class="page hidden" id="page-records">
+    <div class="page-hdr"><div><h1 class="page-title">Certificate Records</h1><p class="page-sub">Full registry — all data from the backend database</p></div></div>
+    <div class="toolbar">
+      <div class="search-box"><svg viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.35-4.35M17 11A6 6 0 111 11a6 6 0 0116 0z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input id="rec-search" placeholder="Search name, ID, course, email…" oninput="fetchRecords()"/></div>
+      <select id="rec-filter" onchange="fetchRecords()"><option value="all">All Status</option><option value="Active">Active</option><option value="Revoked">Revoked</option><option value="Expired">Expired</option></select>
+      <button class="btn-sec" onclick="exportCSV()">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v13M8 13l4 4 4-4M3 17v2a2 2 0 002 2h14a2 2 0 002-2v-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Export CSV
+      </button>
+      <button class="btn-sec" onclick="fetchRecords()">↻ Refresh</button>
+    </div>
+    <div class="tbl-wrap"><table class="tbl wide" id="records-tbl">
+      <thead><tr><th>Cert ID</th><th>Recipient</th><th>Email</th><th>Course</th><th>Type</th><th>Grade</th><th>Issued</th><th>Expires</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="rec-tbody"><tr><td colspan="10" class="empty">Loading…</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <!-- REVOKE -->
+  <section class="page hidden" id="page-revoke">
+    <div class="page-hdr"><div><h1 class="page-title">Revoke Certificate</h1><p class="page-sub">Permanently invalidate a certificate in the backend</p></div></div>
+    <div class="two-col">
+      <div class="panel p28">
+        <div class="form-grid">
+          <div class="fg full"><label>Certificate ID <span class="req">*</span></label><input id="rv-id" type="text" placeholder="CERT-2024-ABCD1234" oninput="debounceLookup()"/></div>
+          <div class="fg full"><label>Reason <span class="req">*</span></label>
+            <select id="rv-reason">
+              <option value="">Select reason…</option>
+              <option>Fraudulent submission</option><option>Data entry error</option>
+              <option>Course not completed</option><option>Duplicate certificate</option>
+              <option>Administrative decision</option><option>Other</option>
+            </select>
+          </div>
+          <div class="fg full"><label>Comments</label><textarea id="rv-comments" rows="3" placeholder="Additional context…"></textarea></div>
+        </div>
+        <div class="warn-box">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 9v4M12 17h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          This is permanent. The status will be updated in the database immediately.
+        </div>
+        <div class="form-actions">
+          <button class="btn-sec" onclick="clearRevokeForm()">Clear</button>
+          <button class="btn-danger" id="revoke-btn" onclick="doRevoke()">Revoke Certificate</button>
+        </div>
+      </div>
+      <div class="panel p28">
+        <div class="panel-hdr"><h2>Certificate Preview</h2></div>
+        <div id="rv-preview">
+          <div class="verify-ph small">
+            <svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="28" stroke="var(--border)" stroke-width="1.5"/><path d="M21 30l6 6 12-12" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/></svg>
+            <p>Enter an ID to preview</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<!-- Modal -->
+<div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
